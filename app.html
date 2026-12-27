@@ -36,6 +36,7 @@
   color-scheme:dark;
 }
 /* janela mais curta que a tela no iPhone: ver o fim do build.py */
+@media (display-mode:standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}}
 :root.curta{background:var(--surface)}
 :root.curta .nav{padding-bottom:0}
 *{box-sizing:border-box}
@@ -372,7 +373,7 @@ h3{font:700 1.2rem/1.15 var(--font-display);margin:0;text-wrap:balance}
 var APP_VERSION='1.7.1';
 var APP_DATE='02/11/2026';
 var CHANGELOG=[
-  ['1.7.1','iPhone: a barra de abas não fica mais cortada no app instalado. Atualizar este app não apaga mais o modo offline dos outros apps.'],
+  ['1.7.1','iPhone: o app instalado ocupa a tela inteira e a barra de abas não fica mais cortada. Atualizar este app não apaga mais o modo offline dos outros apps.'],
   ['1.7.0','Músicas: opção com ou sem capotraste (acordes transpostos), desenho do braço com capo e spike, acordes de cada música e modo com letra acompanhando a reprodução.'],
   ['1.6.0','Tela Sobre com versão, botão “Procurar atualização” e diagnóstico da tela. Com internet, o app abre sempre na versão mais nova.'],
   ['1.5.0','Aba Músicas: 7 tutoriais do nível 1 ao 4, com capotraste e três etapas de dedilhado.'],
