@@ -49,6 +49,9 @@
   --line:#3b322c; --fret:#5f564e; --brass:#e2b352; --on-brass:#1a140f; --pearl:#7fc3c0; --hl:#4b3c1d;
   color-scheme:dark;
 }
+/* janela mais curta que a tela no iPhone: ver o fim do build.py */
+:root.curta{background:var(--surface)}
+:root.curta .nav{padding-bottom:0}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -380,9 +383,10 @@ h3{font:700 1.2rem/1.15 var(--font-display);margin:0;text-wrap:balance}
 'use strict';
 /* ---------- teoria ---------- */
 /* ---------- versão (única fonte: build.py lê APP_VERSION para nomear o cache offline) ---------- */
-var APP_VERSION='1.7.0';
+var APP_VERSION='1.7.1';
 var APP_DATE='02/11/2026';
 var CHANGELOG=[
+  ['1.7.1','iPhone: a barra de abas não fica mais cortada no app instalado. Atualizar este app não apaga mais o modo offline dos outros apps.'],
   ['1.7.0','Músicas: opção com ou sem capotraste (acordes transpostos), desenho do braço com capo e spike, acordes de cada música e modo com letra acompanhando a reprodução.'],
   ['1.6.0','Tela Sobre com versão, botão “Procurar atualização” e diagnóstico da tela. Com internet, o app abre sempre na versão mais nova.'],
   ['1.5.0','Aba Músicas: 7 tutoriais do nível 1 ao 4, com capotraste e três etapas de dedilhado.'],
@@ -1087,16 +1091,18 @@ show(location.hash?location.hash.slice(1):(S.view==='sobre'?'acordes':S.view));
 </script>
 
 <script>
-// iOS, app na tela inicial com barra de status translúcida: a janela informada é mais curta que a tela
-// (falta a altura da barra de status). Estica o app até a altura física; não faz nada se não houver diferença.
+// iPhone, app na Tela de Início: a janela pode vir mais curta que a tela (falta a altura da barra
+// de status) e o que passa dela não é desenhado. O app fica dentro da janela; como a faixa que
+// sobra embaixo já separa os botões da barra do sistema, a margem inferior é dispensada.
 (function () {
-  var app = document.querySelector('.app');
+  var root = document.documentElement, probe = document.createElement('i');
+  probe.style.cssText = 'position:fixed;visibility:hidden;width:0;height:0;padding-top:env(safe-area-inset-top,0px)';
+  document.body.appendChild(probe);
   function fit() {
-    var standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-    var portrait = !window.matchMedia || matchMedia('(orientation: portrait)').matches;
+    var portrait = matchMedia('(orientation: portrait)').matches;
     var sh = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-    if (standalone && sh > window.innerHeight + 1) { app.style.bottom = 'auto'; app.style.height = sh + 'px'; }
-    else { app.style.bottom = ''; app.style.height = ''; }
+    var short = !!navigator.standalone && sh > window.innerHeight + 1 && parseFloat(getComputedStyle(probe).paddingTop) > 0;
+    root.classList.toggle('curta', short);
   }
   fit();
   window.addEventListener('resize', fit);
