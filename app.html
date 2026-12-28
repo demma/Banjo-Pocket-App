@@ -211,6 +211,20 @@ h3{font:700 1.2rem/1.15 var(--font-display);margin:0;text-wrap:balance}
 .nav button{background:none;border:0;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.68rem;min-width:0;color:var(--muted)}
 .nav button[aria-current="page"]{color:var(--brass);font-weight:700}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Celular deitado: abas numa coluna à esquerda e player dentro do cabeçalho; o resto da altura fica para o conteúdo */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+  .app{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}
+  .nav{grid-area:1/1/-1/2;grid-template-columns:76px;grid-auto-rows:minmax(44px,1fr);overflow-y:auto;border-top:0;border-right:1px solid var(--line);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .nav button{justify-content:center;padding:2px 0}
+  .top{grid-area:1/2/2/3;min-height:53px;padding:calc(4px + env(safe-area-inset-top,0px)) 12px 4px 16px}
+  .transport{grid-area:1/3/2/4;width:calc(20vw + 174px + max(16px,env(safe-area-inset-right,0px)));gap:10px;padding:calc(4px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 4px 0;border-top:0;border-bottom:1px solid var(--line);color:var(--ink);background:#1e1815;color-scheme:dark;--surface:#1e1815;--surface-2:#2a221e;--ink:#eee6d9;--muted:#b3a898;--line:#3b322c;--brass:#e2b352;--on-brass:#1a140f;--pearl:#7fc3c0}
+  .playbtn{width:44px;height:44px}
+  .app:has(.transport[hidden]) .top{grid-column:2/-1;padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .app:has(.transport:not([hidden])) .brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  main{grid-area:2/2/3/-1}
+  @media (max-width:640px){.app:has(.transport:not([hidden])) .brand{display:none}}
+  .view{padding-left:16px;padding-top:14px;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -370,9 +384,10 @@ h3{font:700 1.2rem/1.15 var(--font-display);margin:0;text-wrap:balance}
 'use strict';
 /* ---------- teoria ---------- */
 /* ---------- versão (única fonte: build.py lê APP_VERSION para nomear o cache offline) ---------- */
-var APP_VERSION='1.7.1';
+var APP_VERSION='1.8.0';
 var APP_DATE='02/11/2026';
 var CHANGELOG=[
+  ['1.8.0','Celular deitado: as abas ficam numa coluna à esquerda e o player sobe para o cabeçalho. O conteúdo ganha quase o dobro da altura.'],
   ['1.7.1','iPhone: o app instalado ocupa a tela inteira e a barra de abas não fica mais cortada. Atualizar este app não apaga mais o modo offline dos outros apps.'],
   ['1.7.0','Músicas: opção com ou sem capotraste (acordes transpostos), desenho do braço com capo e spike, acordes de cada música e modo com letra acompanhando a reprodução.'],
   ['1.6.0','Tela Sobre com versão, botão “Procurar atualização” e diagnóstico da tela. Com internet, o app abre sempre na versão mais nova.'],
